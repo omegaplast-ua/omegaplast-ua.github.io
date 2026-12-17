@@ -20,7 +20,7 @@ window.PHOTOS={
  'box-10h':'box-10h',
  'box-10':'box-10',
  'box-25':'box-25',
- 'tent-green-fold':'tent-green-fold',
+ 'tent-6x8':'upload-74b8915890c01f0d','tent-8x10':'upload-9e72baaf71dbcef5','tent-8x12':'upload-d44fd2a95af2921b','tent-8x16':'upload-dcb35f0fb8efb039','tent-10x15':'upload-bd453daad3f7efa0','tent-12x18':'upload-aee3f74b9a951701','tent-14x20':'upload-a4917f227759db24','tent-green-fold':'tent-green-fold',
  'tent-green-cover':'tent-green-cover',
  'tent-blue-fold':'tent-blue-fold',
  'tent-blue-cover':'tent-blue-cover',
