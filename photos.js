@@ -1,6 +1,7 @@
 /* Фото товарів: слот → файл у img/p2/ (без .jpg). Листи згенеровані в ChatGPT 16.12 і нарізані на клітинки.
    Слота немає в списку — показується запасний малюнок. */
 window.PHOTOS={
+   'bb-2loop':'upload-6d973c748d552089',
  'bb-open-flat':'bb-open-flat',
  'bb-open-spout':'bb-open-spout',
  'bb-skirt-flat':'bb-skirt-flat',
