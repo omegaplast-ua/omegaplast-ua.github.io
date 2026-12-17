@@ -16,7 +16,7 @@ var FLOWS={
  bigbag:function(){say('Що засипаєте?');
   var k=Object.keys(PROD).slice(0,9).map(function(p){return [p,'prod:'+p]});k.push(['Інше','prodother']);btns(k)},
  prodother:function(){say('Ось конфігуратор. Сумніваєтесь — залиште номер, менеджер підкаже.');go('config');btns([['Залишити номер','lead'],['Стропи: 2/3 чи до дна?','straps']])},
- straps:function(){say('Дивіться на 3D: різниця видно при засипці.');open3d('cmp');btns([['Залишити номер','lead'],['Головне меню','start']])},
+ straps:function(){say('Дивіться на фото: різницю видно одразу.');open3d('cmp');btns([['Залишити номер','lead'],['Головне меню','start']])},
  sacks:function(){say('Мішки ПП: білі, кольорові й коробчаті — ціни за прайсом. Зверху можна зібрати свій мішок.');tab('sacks');btns([['Мішки з логотипом','logo'],['Залишити номер','lead']])},
  net:function(){say('Сітка: кольори й наявність — у прайсі.');tab('net');btns([['Залишити номер','lead'],['Доставка','delivery']])},
  tent:function(){say('Тенти зелені й сині. На картках видно, що накриє кожен розмір.');tab('tent');btns([['Залишити номер','lead'],['Доставка','delivery']])},
@@ -134,7 +134,7 @@ try{if(!sessionStorage.getItem('hb_tip'))setTimeout(function(){if(started||box.c
 
 /* 3D-модуль вантажиться тільки на вимогу */
 var l3=null;
-function load3d(cb){if(window.Bag3D)return cb();if(l3){l3.push(cb);return}l3=[cb];var s=document.createElement('script');s.src='upload-679ed7f9907665e5.js';s.onload=function(){l3.forEach(function(f){f()})};document.body.appendChild(s)}
+function load3d(cb){if(window.Bag3D)return cb();if(l3){l3.push(cb);return}l3=[cb];var s=document.createElement('script');s.src='upload-d5443d4abfa99e52.js';s.onload=function(){l3.forEach(function(f){f()})};document.body.appendChild(s)}
 window.__load3d=load3d;
 window.OPHelper={open:openBox,close:closeBox};
 })();
