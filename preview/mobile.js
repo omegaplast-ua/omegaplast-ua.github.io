@@ -1,7 +1,7 @@
 /* Мобільна версія: підсвічує розділ у верхньому рядку і закриває меню після вибору */
 (function(){
   var nav=document.getElementById('qnav');if(!nav)return;
-  var links=[].slice.call(nav.querySelectorAll('a'));
+  var links=[].slice.call(nav.querySelectorAll('a[href^="#"]:not([data-helper])'));
   var mq=window.matchMedia('(max-width:600px)');
   function setOn(id){
     links.forEach(function(a){

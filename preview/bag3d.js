@@ -76,11 +76,11 @@ Scene.prototype.draw=function(){
   polys.push({q:q,z:z,col:col,a:alpha,l:dl,back:cr>0,k:kind,o:palOrd});
  }
  // тканина бега
- var B=m.bag,FAB=[244,247,250],GR=[226,168,74];
- for(var j=0;j<NV;j++)for(var i=0;i<NU;i++){var i2=(i+1)%NU;face([B[j][i],B[j][i2],B[j+1][i2],B[j+1][i]],FAB,0.8,'f');}
+ var B=m.bag,FAB=[250,251,253],GR=[226,168,74];
+ for(var j=0;j<NV;j++)for(var i=0;i<NU;i++){var i2=(i+1)%NU;face([B[j][i],B[j][i2],B[j+1][i2],B[j+1][i]],FAB,1,'f');}
  // дно
  var bc=[0,m.bottomY,0],b0=B[0];
- for(i=0;i<NU;i++)face([b0[(i+1)%NU],b0[i],bc],FAB,0.9,'f');
+ for(i=0;i<NU;i++)face([b0[(i+1)%NU],b0[i],bc],FAB,1,'f');
  // продукт усередині
  if(fill>0.01){
   var C=m.cnt;
@@ -113,7 +113,7 @@ Scene.prototype.draw=function(){
   palOrd=1;for(var pl=0;pl<5;pl++){var zc=-pz+pl*(2*pz/4);box(-px,px,y0,y1,zc-0.07,zc+0.07);}
  }
  // стропи по кутах
- var SC=[22,98,210],strapW=0.07;
+ var SC=[37,128,226],strapW=0.07;
  for(var q4=0;q4<4;q4++){
   var ci=Math.round(q4*NU/4)%NU,cL=(ci-1+NU)%NU,cR=(ci+1)%NU;
   var jEnd=Math.round(m.strapEnd*NV);
@@ -122,12 +122,14 @@ Scene.prototype.draw=function(){
    function off(p,side){var s=1.02,b=B[j][side];return [p[0]*s+(b[0]-p[0])*strapW*2.2,p[1],p[2]*s+(b[2]-p[2])*strapW*2.2]}
    var A=[a0[0]*1.02,a0[1],a0[2]*1.02],Bq=[a1[0]*1.02,a1[1],a1[2]*1.02];
    var dl=[B[j][cL][0]-a0[0],0,B[j][cL][2]-a0[2]],dr=[B[j][cR][0]-a0[0],0,B[j][cR][2]-a0[2]];
-   var k=0.35;
+   var k=0.42;
    face([[A[0]+dl[0]*k,A[1],A[2]+dl[2]*k],[A[0]+dr[0]*k,A[1],A[2]+dr[2]*k],[Bq[0]+dr[0]*k,Bq[1],Bq[2]+dr[2]*k],[Bq[0]+dl[0]*k,Bq[1],Bq[2]+dl[2]*k]],SC,1,'s');
   }
+  // синя строчка по куту до самого дна, як на нашому бегу
+  for(j=0;j<NV;j++){var s0=B[j][ci],s1=B[j+1][ci],e0=[s0[0]*1.025,s0[1],s0[2]*1.025],e1=[s1[0]*1.025,s1[1],s1[2]*1.025],pe0=P(e0),pe1=P(e1);polys.push({line:[pe0,pe1],z:(pe0[2]+pe1[2])/2-0.002,col:SC,thin:1})}
   // петля догори до гака
   var tp=B[NV][ci],hk=[tp[0]*0.55,ty+0.55*m.H,tp[2]*0.55],tp2=[tp[0]*1.02,tp[1],tp[2]*1.02];
-  polys.push({line:[P(tp2),P(hk)],z:(P(tp2)[2]+P(hk)[2])/2,col:SC});
+  polys.push({line:[P(tp2),P(hk)],z:(P(tp2)[2]+P(hk)[2])/2,col:SC,loop:1});
  }
  // гранули, що сиплються
  if(this.fill>0&&this.fill<1){
@@ -146,14 +148,14 @@ Scene.prototype.draw=function(){
  var hook=P([0,hy,0]);c.beginPath();c.moveTo(hook[0],hook[1]);c.lineTo(hook[0],0);c.stroke();
  for(var pi=0;pi<polys.length;pi++){
   var pp=polys[pi];
-  if(pp.line){c.strokeStyle='rgb('+pp.col+')';c.lineWidth=Math.max(2,sc*0.028);c.beginPath();c.moveTo(pp.line[0][0],pp.line[0][1]);c.lineTo(pp.line[1][0],pp.line[1][1]);c.stroke();continue}
+  if(pp.line){c.strokeStyle='rgb('+pp.col+')';c.lineWidth=pp.thin?Math.max(1,sc*0.008):Math.max(3,sc*0.05);c.beginPath();c.moveTo(pp.line[0][0],pp.line[0][1]);c.lineTo(pp.line[1][0],pp.line[1][1]);c.stroke();continue}
   if(pp.dot){c.fillStyle='#c98a2b';c.beginPath();c.arc(pp.dot[0],pp.dot[1],Math.max(1.5,sc*0.012),0,TAU);c.fill();continue}
   var sh=pp.k==='p'?(0.55+0.5*pp.l):pp.k==='f'?(pp.back?0.62+0.25*pp.l:0.72+0.32*pp.l):(0.55+0.5*pp.l);
   var col=pp.col,r=Math.min(255,col[0]*sh|0),gg=Math.min(255,col[1]*sh|0),bb=Math.min(255,col[2]*sh|0);
   c.fillStyle='rgba('+r+','+gg+','+bb+','+pp.a+')';
   c.beginPath();c.moveTo(pp.q[0][0],pp.q[0][1]);for(var qi=1;qi<pp.q.length;qi++)c.lineTo(pp.q[qi][0],pp.q[qi][1]);c.closePath();c.fill();
   if(pp.k==='p'){c.strokeStyle='rgba(90,60,30,.35)';c.lineWidth=1;c.stroke()}
-  else if(pp.k==='f'){c.strokeStyle='rgba(120,140,165,'+(pp.back?0.1:0.22)+')';c.lineWidth=1;c.stroke()}
+  else if(pp.k==='f'){c.strokeStyle='rgba(150,165,185,'+(pp.back?0.05:0.13)+')';c.lineWidth=1;c.stroke()}
   else if(pp.k==='c'){c.strokeStyle='rgba('+r+','+gg+','+bb+',1)';c.lineWidth=1;c.stroke()}
  }
 };
@@ -175,7 +177,8 @@ var css='.b3d{position:fixed;inset:0;z-index:90;display:none;align-items:center;
 '.b3d-rot{width:48px;height:48px;border-radius:50%;border:2px solid var(--green,#1f8f4e);background:#fff;color:var(--green,#1f8f4e);font-size:24px;font-weight:800;cursor:pointer;line-height:1}.b3d-rot:active{background:var(--green,#1f8f4e);color:#fff}'+
 '.b3d-why{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--soft,#f1f5f3);font-size:14px;line-height:1.45}'+
 '.b3d-alt{background:#fff!important;color:var(--ink,#0b1b33)!important;border:2px solid var(--line,#dbe4e0)!important}.b3d-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}'+
-'@media(max-width:600px){.b3d{padding:0;align-items:flex-end}.b3d-box{border-radius:22px 22px 0 0;max-height:96vh;padding:14px 12px 16px}.b3d-row{gap:8px}.b3d canvas{height:230px}.b3d-one canvas{height:330px}.b3d figcaption{font-size:12.5px;padding:6px 8px 10px}.b3d figcaption b{font-size:14px}.b3d-why{font-size:13px}.b3d-seg button{padding:10px 11px;font-size:13px}}';
+'.b3d-ph{display:block;width:100%;height:400px;object-fit:cover;object-position:center 40%;transition:transform .5s ease;animation:b3dIn .6s ease both}.b3d-row figure{cursor:default}.b3d-row figure:hover .b3d-ph{transform:scale(1.04)}.b3d-row figure+figure .b3d-ph{animation-delay:.15s}@keyframes b3dIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}'+
+'@media(max-width:600px){.b3d{padding:0;align-items:flex-end}.b3d-box{border-radius:22px 22px 0 0;max-height:96vh;padding:14px 12px 16px}.b3d-row{gap:8px}.b3d canvas{height:230px}.b3d-ph{height:260px}.b3d-one canvas{height:330px}.b3d figcaption{font-size:12.5px;padding:6px 8px 10px}.b3d figcaption b{font-size:14px}.b3d-why{font-size:13px}.b3d-seg button{padding:10px 11px;font-size:13px}}';
 var sty=document.createElement('style');sty.textContent=css;document.head.appendChild(sty);
 
 var ROT='<button class="b3d-rot" data-rot="-1" aria-label="Повернути вліво">⟲</button><button class="b3d-rot" data-rot="1" aria-label="Повернути вправо">⟳</button>';
@@ -185,9 +188,9 @@ box.innerHTML='<div class="b3d-box"><div class="b3d-h"><div><b>Біг-бег у 
 '<div class="b3d-v on" data-view="one"><div class="b3d-one"><figure><canvas></canvas></figure></div>'+
 '<div class="b3d-ctl"><div class="b3d-seg"><button data-st="empty">Порожній</button><button class="on" data-st="full">Заповнений</button></div>'+ROT+'<button class="btn b1" data-lift>▲ Підняти з палети</button></div>'+
 '<div class="b3d-ctl"><span>Тягніть пальцем або мишкою, щоб покрутити на 360°</span></div></div>'+
-'<div class="b3d-v" data-view="cmp"><div class="b3d-row"><figure data-l="2/3"><canvas></canvas><figcaption><b>Стропи на 2/3</b><span class="bad">Низ під вагою розпирає, дно провисає</span></figcaption></figure>'+
-'<figure data-l="full"><canvas></canvas><figcaption><b>Стропи до дна</b><span class="good">Тримає рівну прямокутну форму</span></figcaption></figure></div>'+
-'<div class="b3d-ctl">'+ROT+'<button class="btn b1" data-play>▶ Засипати ще раз</button><span>Тягніть, щоб покрутити на 360°</span></div>'+
+'<div class="b3d-v" data-view="cmp"><div class="b3d-row"><figure data-l="2/3"><img class="b3d-ph" src="../upload-ca9d114efe0526f2.jpg" alt="Біг-бег зі стропами на 2/3: низ розпирає" loading="lazy"><figcaption><b>Стропи на 2/3</b><span class="bad">Низ під вагою розпирає, дно провисає</span></figcaption></figure>'+
+'<figure data-l="full"><img class="b3d-ph" src="../upload-5c972d5565bfac5f.jpg" alt="Біг-бег зі стропами до дна: рівна форма" loading="lazy"><figcaption><b>Стропи до дна</b><span class="good">Тримає рівну прямокутну форму</span></figcaption></figure></div>'+
+
 '<p class="b3d-why"><b>Чому це важливо.</b> Коли стропи пришиті на 2/3 висоти, нижню третину бега під вагою нічого не тримає: тканину розпирає, і бег стає схожим на грушу. Стропи до дна розподіляють вагу по всій висоті, тому бег тримає форму й стоїть рівно.</p>'+
 '<div class="b3d-pick"><button class="btn b3d-alt" data-pick="2/3">Обрати стропи на 2/3</button><button class="btn b1" data-pick="full">Обрати стропи до дна</button></div></div></div>';
 document.body.appendChild(box);
@@ -201,10 +204,10 @@ function setView(v){view=v;[].forEach.call(box.querySelectorAll('[data-v]'),func
 function liftUp(){liftDir=1;liftAt=performance.now();liftT=0;box.querySelector('[data-lift]').textContent='▼ Поставити на палету'}
 function show(v){
  var o=cfg(),LN={'2/3':'стропи на 2/3',full:'стропи до дна'};
- box.querySelector('#b3dsub').textContent=o.size+' см · '+(TOPN[o.top]||'').toLowerCase()+' · '+(BOTN[o.bottom]||'').toLowerCase()+' · '+LN[o.loops];
+ box.querySelector('#b3dsub').textContent=(TOPN[o.top]||'').toLowerCase()+' · '+(BOTN[o.bottom]||'').toLowerCase()+' · '+LN[o.loops];
  if(!one){one=new Scene(oneFig.querySelector('canvas'),o);one.pallet=true}else one.o=o;
  one.fill=state==='full'?1:0;one.lift=0;
- cmpFigs.forEach(function(f,i){f.classList.toggle('on',f.dataset.l===o.loops);var so={size:o.size,top:o.top,bottom:o.bottom,loops:f.dataset.l};if(!cmp[i])cmp[i]=new Scene(f.querySelector('canvas'),so);else cmp[i].o=so});
+ cmpFigs.forEach(function(f,i){f.classList.toggle('on',f.dataset.l===o.loops);});
  box.classList.add('show');document.documentElement.style.overflow='hidden';open=true;
  setView(v||'one');
  if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}
@@ -219,7 +222,7 @@ function loop(now){
  raf=requestAnimationFrame(loop);
 }
 [oneFig].concat(cmpFigs).forEach(function(f){
- f.addEventListener('pointerdown',function(e){var a=active()[0];drag={x:e.clientX,y:e.clientY,yaw:a.yaw,pitch:a.pitch,moved:false}});
+ f.addEventListener('pointerdown',function(e){var a=active()[0];if(!a||view!=='one')return;drag={x:e.clientX,y:e.clientY,yaw:a.yaw,pitch:a.pitch,moved:false}});
 });
 window.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
  if(!drag.moved&&Math.abs(dy)>Math.abs(dx)&&e.pointerType==='touch'){drag=null;return}

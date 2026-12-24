@@ -1,0 +1,176 @@
+/* Мобільна версія Омега Пласт. Діє тільки на екранах до 600px. Комп'ютерна версія не змінюється. */
+.qnav{display:none}
+@media (max-width:600px){
+html{scroll-padding-top:122px}
+body{font-size:15px}
+.wrap{padding:0 16px}
+
+/* шапка + рядок розділів */
+.top .wrap{height:62px;gap:10px}
+.brand img{width:38px;height:38px}
+.brand span{font-size:15px}
+.reqbtn{min-height:40px;padding:8px 12px}
+.menu{width:42px;height:42px}
+.nav.open{inset:108px 0 auto!important}
+.qnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px 9px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-padding-inline:16px}
+.qnav::-webkit-scrollbar{display:none}
+.qnav a{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:6px 13px;border-radius:999px;font-weight:800;font-size:13.5px;white-space:nowrap;text-decoration:none;color:inherit;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);transition:background .2s,color .2s,border-color .2s}
+.top.solid .qnav a{background:var(--soft,#f3f6f4);border-color:var(--line)}
+.qnav a.on{background:var(--green)!important;border-color:var(--green)!important;color:#fff!important}
+
+/* головний екран: коротко і по суті */
+.hero{padding:118px 0 34px;min-height:0}
+.hero .pill{font-size:12px;padding:6px 12px 6px 8px}
+.hero h1{font-size:27px!important;line-height:1.12;margin-top:14px}
+.hero .lead{display:none}
+.hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.hero .cta .btn{min-height:50px;padding:12px 10px;font-size:15px;gap:6px}
+.hero .cta .btn svg{width:16px;height:16px}
+.stats{gap:8px;margin-top:20px}
+.stats div{padding-top:8px}
+.stats b{font-size:19px}
+.stats span{font-size:11.5px;line-height:1.25;display:block}
+.heroart{max-width:220px;margin:16px auto 0}
+.tagf{display:none!important}
+.band{padding:10px 0;font-size:14px}
+
+/* розділи компактніше */
+.sec{padding:40px 0}
+.sec h2,h2{font-size:25px}
+.sec .lead{font-size:14.5px;line-height:1.45;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#config .lead{-webkit-line-clamp:4}
+#about .lead,#about p,.me p{-webkit-line-clamp:unset;display:block;overflow:visible}
+
+/* конфігуратор */
+.cfg{gap:14px;margin-top:18px}
+.stage{padding:10px;border-radius:22px}
+.stage .main{max-height:36vh}
+.zoom{gap:8px}
+.zoom figure{padding:6px 8px 8px;border-radius:14px}
+.zoom figure svg,.zoom .zph{height:64px!important}
+.zoom figcaption{font-size:0}
+.zoom figcaption b{font-size:12.5px}
+.grp p{font-size:16px}
+.grp p small,.helper .hl small{display:none}
+.pchips,.chips,#sizes,#loops,#fabric,#qpre{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px;scroll-snap-type:x proximity;scroll-padding-inline:16px}
+.pchips::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.pchip,.chip{flex:none;scroll-snap-align:start;white-space:nowrap}
+.chip{min-height:42px;padding:8px 13px;font-size:15px}
+.opts{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:46%;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px 8px;scroll-snap-type:x mandatory;gap:8px;scroll-padding-inline:16px}
+.opts::-webkit-scrollbar{display:none}
+.opt{scroll-snap-align:start;padding:8px 9px 10px}
+.opt .oph{height:78px}
+.opt small,.opt span:not(.oph){font-size:12px;line-height:1.3}
+.ck small{font-size:12px}
+.sum{padding:16px;border-radius:20px}
+.sum .spec{font-size:13.5px}
+
+/* гортання вбік: каталог і прайс */
+#catalog .wrap>h2,#price .wrap>h2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#catalog .wrap>h2::after,#price .wrap>h2::after{content:"гортайте →";flex:none;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:0;color:var(--mut)}
+.cards{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:74%;gap:12px;overflow-x:auto;scrollbar-width:none;margin:18px -16px 0;padding:4px 16px 14px;scroll-snap-type:x mandatory;perspective:none;scroll-padding-inline:16px}
+.cards::-webkit-scrollbar{display:none}
+.cards>*{scroll-snap-align:start}
+.card .ph,.card .tx,.card .ft{width:100%;align-self:stretch}
+.card .tx{padding:12px 14px 12px}
+.card .tx b{font-size:17px}
+.card .tx span{font-size:13px}
+.card .ft{padding:0 14px 14px}
+.tabs{margin:16px -16px 0;padding:4px 16px 8px;scrollbar-width:none;scroll-padding-inline:16px}
+.tabs::-webkit-scrollbar{display:none}
+.pane{padding:12px 0 6px;border:0;background:transparent;margin-top:4px}
+.pane .note{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 8px}
+.pcs,.pcs.wide{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:72%;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px 14px;scroll-snap-type:x mandatory;scroll-padding-inline:16px}
+.pcs::-webkit-scrollbar{display:none}
+.pcs>*{scroll-snap-align:start}
+.pc .tp{flex-direction:row!important;align-items:baseline;flex-wrap:wrap;gap:2px 6px;min-height:0;white-space:normal}
+.pc .bt{flex-direction:row!important}
+
+/* як замовити, доставка, подарунок, відгуки, текст */
+.how{gap:8px;margin-top:18px}
+.how div{display:grid;grid-template-columns:46px 1fr;gap:2px 12px;align-items:center;padding:14px 16px}
+.how div::before{font-size:34px;top:8px;right:12px}
+.how .hic{grid-row:span 2;width:46px;height:46px;border-radius:14px;margin:0}
+.how .hic svg{width:26px;height:26px}
+.how b{font-size:16px}
+.how span{font-size:13.5px;line-height:1.4}
+.dgrid{margin-top:18px;gap:12px}
+.geocap{display:block;right:16px;left:16px;font-size:12.5px;line-height:1.4}
+.geocap .gdot{display:inline-block;vertical-align:middle;margin-right:6px}
+.dside{gap:10px}
+.giftart{min-height:400px!important}
+.gsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gsteps li{padding:10px!important;min-width:0}
+.gsteps b{font-size:18px!important;white-space:nowrap}
+#bigorder .btn.b3{color:var(--ink);border-color:var(--line);background:#fff}
+.rvgrid{margin-top:18px}
+.seog{gap:10px;margin-top:14px}
+.seog p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.faq{margin-top:16px}
+footer{padding-bottom:96px}
+
+/* карусель товарів */
+.cards.car{grid-auto-columns:78%!important;scroll-snap-type:x mandatory;padding-left:11%!important;padding-right:11%!important;scroll-padding-inline:11%}
+.cards.car>*{scroll-snap-align:center;transition:transform .2s ease-out,opacity .2s ease-out;will-change:transform}
+.cdots{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.cdots i{width:7px;height:7px;border-radius:999px;background:var(--line,#cfd9d4);transition:width .25s,background .25s}
+.cdots i.on{width:22px;background:var(--green,#1f8f4e)}
+/* легше для слабких телефонів: нескінченні анімації граються один раз, без 3D-нахилу */
+*,*::before,*::after{animation-iteration-count:1!important}
+.hb-typing span{animation-iteration-count:infinite!important}
+.hb-fab::after{animation-iteration-count:3!important}
+.tilt{transform:none!important}
+.b3dbtn{right:8px;bottom:8px;padding:8px 12px;font-size:13px}
+#bigorder,.giftart{overflow:clip!important}
+html,body{overflow-x:clip}
+/* v16: плашка, меню, мова, мішки */
+.tick{height:26px;font-size:12px}
+.tick-in{animation-iteration-count:infinite!important;animation-duration:50s}
+.hero{padding-top:146px}
+html{scroll-padding-top:150px}
+.top .wrap{height:62px}
+.qnav a{min-height:40px;padding:8px 15px;font-size:14.5px}
+.lang button{padding:6px 8px;font-size:12px}
+.skc{padding:12px;gap:12px}
+.skc .chips{flex-wrap:nowrap!important;overflow-x:auto}
+.skc .skz{max-height:none}
+.pc .flx,.pc .bonplate{font-size:11px}
+.brand{min-width:0;flex:0 1 auto;gap:8px}
+.brand>span,.brand span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand img{width:34px;height:34px;flex:none}
+.lang button{padding:5px 7px;font-size:11px}
+.lang button.on{display:none}
+.lang button{padding:5px 9px}
+}
+
+@media (max-width:380px){.brand span{font-size:12.5px;letter-spacing:-.01em}.top .wrap{gap:8px}}
+
+/* v16.4 сертифікати на телефоні */
+@media (max-width:760px){
+ .cert{padding-top:28px}
+ .cert-card{grid-template-columns:1fr;gap:18px;border-radius:24px;padding:22px 18px 0}
+ .cert-pic{min-height:250px}
+ .cert-polar{width:min(62%,210px);padding:9px 9px 34px}
+ .cert-cap{font-size:11px;bottom:9px}
+ .cert-pin{top:calc(50% - 130px)}
+ .cert-seal{width:80px;height:80px;left:0;top:2%}
+ .cert-seal text{font-size:10px;letter-spacing:.5px}
+ .cert-seal em{font-size:26px}
+ .cert-doc{width:min(38%,130px);right:0}
+ .cert-txt h2{font-size:clamp(24px,7vw,30px)}
+ .cert-run{margin-left:-18px;margin-right:-18px;padding:14px 0}
+ .cert-run-in{animation-duration:28s}
+}
+
+@media(max-width:600px){
+.sec .lead,#config .lead,.pane .note,.seog p{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+.dside{display:grid;gap:10px}.dcard .dlogo{display:none!important}
+}
+@media(max-width:600px){
+.hero .lead{display:block!important;font-size:16px;line-height:1.45;margin-top:12px;-webkit-line-clamp:unset}
+.hero h1{font-size:30px!important;max-width:none}
+.hero .cta{display:grid;grid-template-columns:1fr;gap:4px;text-align:center}
+.hero .cta .btn{width:100%;justify-content:center;font-size:17px;min-height:54px}
+.bigin .btn{width:100%;justify-content:center}.bigin li b{font-size:17px}
+.docs-in p{font-size:15px}
+}
