@@ -1338,3 +1338,35 @@ html{scroll-padding-top:0}
 .heroart .hph,.heroart .hph img{height:100%;width:100%;object-fit:cover}
 }
 @media(min-width:901px) and (max-height:820px){.qk-h{font-size:22px;margin:12px 0}.qk-tiles img{aspect-ratio:2.1;object-fit:contain;background:#dcefe4}.qk-tiles b{padding:9px 14px;font-size:17px}.dh{padding:12px 20px}.qk-row{padding:11px 16px}.qk-call{margin-top:12px}}
+/* v22: Telegram-бот */
+.tb{background:var(--deep);color:#fff;overflow:hidden;scroll-margin-top:78px}
+.tb-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,96px);align-items:center;padding-top:clamp(48px,5vw,76px);padding-bottom:clamp(48px,5vw,76px)}
+.tb h2{color:#fff;font-size:clamp(28px,3.3vw,48px);line-height:1.12;max-width:12ch;margin:22px 0 0;text-wrap:balance}
+.tb-tx>p{color:rgba(255,255,255,.8);font-size:clamp(17px,1.5vw,20px);line-height:1.5;max-width:44ch;margin:16px 0 0}
+.tb-mark{width:92px;height:92px;display:block}
+.tb-mark path{fill:none;stroke:#1f8f4e;stroke-width:12;stroke-linecap:butt;stroke-dasharray:1;stroke-dashoffset:1}
+.tb-mark path:nth-child(odd){stroke:#4fe08f}
+.on .tb-mark path{animation:tbd .5s calc(var(--n)*45ms) cubic-bezier(.3,.7,.2,1) forwards}@keyframes tbd{to{stroke-dashoffset:0}}
+.tb-act{display:flex;align-items:center;flex-wrap:wrap;gap:20px 32px;margin-top:28px}.tb-act .btn svg{width:22px;height:22px}
+.tb-qr{display:flex;align-items:center;gap:14px}.tb-qr span{background:#fff;border-radius:14px;overflow:hidden;line-height:0}.tb-qr small{font-size:15px;line-height:1.35;color:rgba(255,255,255,.75);max-width:13ch}
+.tb-ph{justify-self:center;width:min(330px,100%);border-radius:40px;padding:10px;background:#16294f;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 50px 90px -40px #000}
+.tb-sc{border-radius:31px;overflow:hidden;background:#eaf3ee;color:var(--ink)}
+.tb-hd{display:flex;align-items:center;gap:11px;background:#fff;padding:12px 16px}.tb-hd b,.tb-hd small{display:block;line-height:1.25}.tb-hd b{font-size:15.5px}.tb-hd small{font-size:13px;color:var(--mut)}
+.tb-ch{display:flex;flex-direction:column;gap:9px;padding:16px 13px 18px}
+.tb-ch>*{margin:0;font-size:14.5px;line-height:1.4;padding:10px 13px;border-radius:17px;max-width:86%}
+.tb-ch .cu{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:5px}.tb-ch .bt{align-self:flex-start;background:#fff;border-bottom-left-radius:5px}
+.tb-ch div.bt{width:86%}.tb-ch b{display:block}
+.tb-ok{position:relative;display:block;height:38px;margin-top:9px;border-radius:12px;overflow:hidden;background:var(--mint)}
+.tb-ok i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--green)}.tb-ok i+i{background:var(--green);color:#fff}
+.tb-ln{display:block;height:5px;border-radius:9px;background:var(--mint2);margin:12px 0 8px;overflow:hidden}.tb-ln u{display:block;height:100%;background:var(--green);border-radius:9px;transform-origin:0 50%}
+.tb-ch ol{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);font-weight:700}
+.tb:not(.still) .tb-ch>*{opacity:0}.tb:not(.still) .tb-ok i+i{clip-path:inset(0 100% 0 0)}.tb:not(.still) .tb-ln u{transform:scaleX(0)}
+.play .tb-ch>*{animation:tbm .55s cubic-bezier(.2,.9,.25,1) both}.play .m1{animation-delay:.5s!important}.play .m2{animation-delay:1.7s!important}.play .m3{animation-delay:3.4s!important}.play .m4{animation-delay:6.2s!important}
+@keyframes tbm{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.play .tb-ok{animation:tbp .35s 4.9s ease-in-out}@keyframes tbp{50%{transform:scale(.95)}}
+.play .tb-ok i+i{animation:tbk .45s 5.05s cubic-bezier(.5,0,.1,1) forwards}@keyframes tbk{to{clip-path:inset(0)}}
+.play .tb-ln u{animation:tbl 3s 6.9s cubic-bezier(.6,0,.2,1) forwards}@keyframes tbl{35%,45%{transform:scaleX(.5)}to{transform:scaleX(1)}}
+.still .tb-mark path{stroke-dashoffset:0}
+a.tbot{text-decoration:none;color:var(--ink);padding:9px 18px 9px 9px;border-radius:999px;transition:transform .25s}a.tbot:hover{transform:translateY(-3px)}
+a.tbot img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 2px var(--green)}a.tbot small{font-size:13px}
+@media(max-width:900px){.tb-in{grid-template-columns:1fr;gap:36px}.tb-qr{display:none}.tb-act .btn{width:100%;justify-content:center;min-height:54px;font-size:17px}.tb h2{max-width:none}.tb-mark{width:76px;height:76px}}

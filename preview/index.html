@@ -22,8 +22,8 @@
 <link rel="icon" href="brand.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=21">
-<link rel="stylesheet" href="mobile.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="mobile.css?v=22">
 <style id="eucss">.eumap{margin:28px 0 0;padding:22px;border-radius:24px;background:linear-gradient(160deg,#f3faf6,#fff);box-shadow:0 18px 40px -24px rgba(15,42,92,.35);border:1px solid #e3efe8}.eu-hd{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.eu-hd b{font-size:22px;color:#0f2a5c}.eu-hd span{color:#3d4a5c;font-size:15px;line-height:1.45}.eu-st{position:relative;aspect-ratio:800/520;border-radius:16px;overflow:hidden;background:#f6fbf8}.eu-bg,.euov{position:absolute;inset:0;width:100%;height:100%}.euov .eb{fill:none;stroke:#1f8f4e;stroke-opacity:.18;stroke-width:2;stroke-dasharray:4 6}.euov .er{fill:none;stroke:#1f8f4e;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:eudraw 7s var(--d) infinite}@keyframes eudraw{0%{stroke-dashoffset:1;opacity:1}30%{stroke-dashoffset:0}85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}.euov .ec{fill:#fff;stroke:#1f8f4e;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:eupop 7s var(--d) infinite}@keyframes eupop{0%,25%{transform:scale(0)}33%{transform:scale(1.35)}40%,100%{transform:scale(1)}}.euov .et{fill:#ffb020;stroke:#fff;stroke-width:1.5}.euov .es{fill:#0f2a5c;stroke:#fff;stroke-width:3}.euov .es2{fill:#1f8f4e;opacity:.25;transform-box:fill-box;transform-origin:center;animation:eupulse 2s infinite}@keyframes eupulse{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.2);opacity:0}}.euov .el{font:600 15px/1 Manrope,system-ui,sans-serif;fill:#0f2a5c;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.euov .es3{font-weight:800;font-size:16px}.euov .eua{font-size:20px;font-weight:800;fill:#14663a;letter-spacing:2px}.euov .eun{fill:#7a8794;font-size:12px}.eu-ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.eu-ch span{padding:7px 12px;border-radius:999px;background:#fff;border:1px solid #cfe8da;color:#0f2a5c;font-size:14px;font-weight:600}.eu-ch .more{background:#1f8f4e;color:#fff;border-color:#1f8f4e}@media(max-width:640px){.eumap{padding:14px;margin-top:18px;border-radius:18px}.eu-hd b{font-size:19px}.eu-hd span{font-size:14px}.euov .el{font-size:20px}.euov .eun{display:none}.euov .eua{font-size:24px}.euov .es3{display:block;font-size:22px}.eu-ch span{font-size:13px;padding:6px 10px}}@media(prefers-reduced-motion:reduce){.euov .er{animation:none;stroke-dashoffset:0}.euov .ec,.euov .es2{animation:none}.euov .et{display:none}}.oph.pf .pho{transform:none;object-position:50% 40%;object-fit:contain}</style></head>
 <body>
 <div id="prog"></div>
@@ -32,7 +32,7 @@
  <div class="wrap">
   <a class="brand" href="#home"><img src="brand.png" alt="Омега Пласт"><span>Омега Пласт<small>пакування майбутнього</small></span></a>
   <nav class="nav" id="nav">
-   <a href="#catalog">Товари</a><a href="#config">Конфігуратор</a><a href="#price">Прайс</a><a href="#delivery">Доставка</a><a href="#contact">Контакти</a><a href="#" class="hbnav" data-helper>Помічник</a>
+   <a href="#catalog">Товари</a><a href="#config">Конфігуратор</a><a href="#price">Прайс</a><a href="#delivery">Доставка</a><a href="#bot">Бот</a><a href="#contact">Контакти</a><a href="#" class="hbnav" data-helper>Помічник</a>
   </nav>
   <div class="lang" id="lang" role="group" aria-label="Мова сайту"><button type="button" data-lang="uk" class="on" aria-pressed="true">UA</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   <a class="tel" href="tel:+380688585073"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span>068 858 50 73</span></a>
@@ -40,7 +40,7 @@
   <button class="reqbtn" data-open="req" aria-label="Кошик"><span>Кошик</span><b id="cnt">0</b></button>
   <button class="menu" id="menu" aria-label="Меню"><i></i></button>
  </div>
- <nav class="qnav" id="qnav" aria-label="Розділи"><a href="#config">Зібрати біг-бег</a><a href="#catalog">Товари</a><a href="#price">Прайс</a><a href="#delivery">Доставка</a><a href="#contact">Контакти</a><a href="#" class="hbnav" data-helper>Помічник</a></nav>
+ <nav class="qnav" id="qnav" aria-label="Розділи"><a href="#config">Зібрати біг-бег</a><a href="#catalog">Товари</a><a href="#price">Прайс</a><a href="#delivery">Доставка</a><a href="#bot">Бот</a><a href="#contact">Контакти</a><a href="#" class="hbnav" data-helper>Помічник</a></nav>
 </header>
 
 <section class="hero" id="home">
@@ -64,7 +64,7 @@
    <div class="tilt" id="tilt"><div class="float" id="herobag" style="width:100%;height:100%"></div></div>
    <div class="tagf t1"><i>↑</i><div>Фартух<small>верх, зав’язується</small></div></div>
    <div class="tagf t2"><i>⇣</i><div>Нижній клапан<small>висипати порціями</small></div></div>
-   <div class="tagf t3"><i>4</i><div>4 стропи<small>для крана й навантажувача</small></div></div>
+   <a class="tagf t3 tbot" data-bot href="https://t.me/omegaplast_ua_bot" target="_blank" rel="noopener"><img src="brand.png" alt=""><div>Telegram-бот<small>ціна й статус у чаті</small></div></a>
   </div>
  </div>
 </section>
@@ -76,6 +76,29 @@
   <h2 data-r>Що виготовляємо</h2>
   <p class="lead" data-r style="--d:1">Натисніть на товар: побачите ціни або залишите запит.</p>
   <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<section class="tb" id="bot" aria-labelledby="tb-h">
+ <div class="wrap tb-in">
+  <div class="tb-tx">
+   <svg class="tb-mark" id="tbmark" viewBox="-62 -62 124 124" aria-hidden="true"></svg>
+   <h2 id="tb-h">Замовлення у вашому Telegram</h2>
+   <p>Залиште заявку в боті «Омега Пласт». Ціна, погодження і статус прийдуть у той самий чат.</p>
+   <div class="tb-act"><a class="btn b1" data-bot href="https://t.me/omegaplast_ua_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg>Відкрити бот</a>
+   <div class="tb-qr"><span id="tbqr"></span><small>Або наведіть камеру телефону</small></div></div>
+  </div>
+  <div class="tb-ph" id="tbph" role="img" aria-label="Приклад розмови з ботом: заявка, ціна, погодження, статус замовлення">
+   <div class="tb-sc" aria-hidden="true">
+    <div class="tb-hd"><img src="brand.png" alt="" width="38" height="38"><div><b>Омега Пласт</b><small>Приклад розмови</small></div></div>
+    <div class="tb-ch">
+     <p class="cu m1">Біг-беги під пшеницю, 200 шт</p>
+     <p class="bt m2">Заявку прийнято. Менеджер рахує ціну.</p>
+     <div class="bt m3"><b>Ваша ціна готова</b><span class="tb-ok"><i>Погоджуюсь</i><i>Погоджено</i></span></div>
+     <div class="bt m4"><b>Статус замовлення</b><span class="tb-ln"><u></u></span><ol><li>Оплата</li><li>Пошив</li><li>Відправлено</li></ol></div>
+    </div>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -277,14 +300,14 @@
 </aside>
 <div id="toast"></div>
 
-<script src="prices.js?v=21"></script>
-<script src="qr.js?v=21"></script>
-<script src="art.js?v=21"></script>
-<script src="photos.js?v=21"></script>
-<script src="map.js?v=21"></script>
-<script src="app.js?v=21"></script>
-<script src="mobile.js?v=21"></script>
-<script src="helper.js?v=21"></script>
-<script src="i18n.js?v=21"></script>
+<script src="prices.js?v=22"></script>
+<script src="qr.js?v=22"></script>
+<script src="art.js?v=22"></script>
+<script src="photos.js?v=22"></script>
+<script src="map.js?v=22"></script>
+<script src="app.js?v=22"></script>
+<script src="mobile.js?v=22"></script>
+<script src="helper.js?v=22"></script>
+<script src="i18n.js?v=22"></script>
 </body>
 </html>

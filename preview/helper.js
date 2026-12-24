@@ -276,7 +276,7 @@ document.addEventListener('click',function(e){if(e.target.closest('[data-helper]
 
 /* 3D-модуль вантажиться тільки на вимогу */
 var l3=null;
-function load3d(cb){if(window.Bag3D)return cb();if(l3){l3.push(cb);return}l3=[cb];var s=document.createElement('script');s.src='bag3d.js?v=21';s.onload=function(){l3.forEach(function(f){f()})};document.body.appendChild(s)}
+function load3d(cb){if(window.Bag3D)return cb();if(l3){l3.push(cb);return}l3=[cb];var s=document.createElement('script');s.src='bag3d.js?v=22';s.onload=function(){l3.forEach(function(f){f()})};document.body.appendChild(s)}
 window.__load3d=load3d;
 window.OPHelper={open:openBox,close:closeBox};
 })();
