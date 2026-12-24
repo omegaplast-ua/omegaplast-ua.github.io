@@ -156,7 +156,7 @@ function renderSpec(){
 }
 function cfgText(){return `Біг-бег · верх: ${TOPS[st.top].n.toLowerCase()} · низ: ${BOTS[st.bottom].n.toLowerCase()} · ${LOOPS[st.loops].toLowerCase()} · тканина ${st.fabric} г/м²`+(st.liner?' · з вкладишем':'')+(st.logo?' · з логотипом'+(st.ltext?' «'+st.ltext+'»':'')+(st.limg?' (клієнт завантажив файл логотипу на сайті — попросіть надіслати)':''):'')}
 /* v7: фото товарів (p2, список у photos.js); немає фото — запасний малюнок */
-const PHOTO=s=>{const f=(window.PHOTOS||{})[s];return f?''+f+'.jpg':''};
+const PHOTO=s=>{const f=(window.PHOTOS||{})[s];return f?''+f+'.webp':''};
 const phImg=(s,alt)=>{const u=PHOTO(s);return u?`<img class="pho" src="${u}" alt="${esc(alt||'')}" loading="lazy" decoding="async" width="640" height="640">`:''};
 const firstPh=l=>l.find(x=>PHOTO(x));
 function bagSlot(w,h){const S=[[30,45],[40,50],[50,75],[55,90],[55,105],[100,200]];let b='',bd=1e9;for(const [a,c] of S){const d=Math.abs(Math.log((h/w)/(c/a)))*2+Math.abs(Math.log(w*h/(a*c)))*.5;if(d<bd){bd=d;b=`bag-${a}x${c}`}}return b}
@@ -232,7 +232,7 @@ const SRC=(()=>{let s='';try{s=sessionStorage.getItem('op_src')||''}catch(_){}if
 let sending=false,failed=false,rid='';
 const phoneOk=p=>{const d=String(p).replace(/\D/g,'');return d.length>=10&&d.length<=15||d.length===9};
 function addItem(it,open,src){const same=cart.find(c=>c.t===it.t&&c.d===it.d&&c.unit===it.unit);if(same)same.qty=(+same.qty||0)+(+it.qty||0)||same.qty;else cart.push({...it,id:Date.now()+Math.random()});save();sent=false;rid='';renderReq();celebrate(src);if(open)setTimeout(openReq,calm?0:520);else toast('Додано в кошик','Відкрити кошик')}
-function bbItem(){const q=quote();return {ph:'bb-'+st.top+'-'+st.bottom,img:'../bigbag.jpg',ico:'bigbag',t:'Біг-бег',d:cfgText().replace(/^Біг-бег · /,'')+(st.prod?' · під: '+st.prod.toLowerCase():'')+(st.kg?' · вага: '+st.kg:'')+(q.ready?'':' · індивідуальний пошив'),unit:q.ready?q.price:null,from:q.ready,ind:!q.ready,qty:st.qty,u:'шт',vol:'bigbag'}}
+function bbItem(){const q=quote();return {ph:'bb-'+st.top+'-'+st.bottom,img:'bigbag.webp',ico:'bigbag',t:'Біг-бег',d:cfgText().replace(/^Біг-бег · /,'')+(st.prod?' · під: '+st.prod.toLowerCase():'')+(st.kg?' · вага: '+st.kg:'')+(q.ready?'':' · індивідуальний пошив'),unit:q.ready?q.price:null,from:q.ready,ind:!q.ready,qty:st.qty,u:'шт',vol:'bigbag'}}
 function totals(){let s=0,n=0,from=false;cart.forEach(c=>{if(c.unit&&c.qty){s+=c.unit*c.qty;n++;if(c.from)from=true}});return {s,n,from}}
 /* Велике замовлення: рахуємо штуки по групах (біг-беги / мішки) */
 function volGroups(){const g={bigbag:0,bags:0,net:0};cart.forEach(c=>{const k=c.vol||(c.ico==='bigbag'?'bigbag':'');if(k&&+c.qty)g[k]+=+c.qty});
@@ -259,7 +259,7 @@ function renderReq(){
  (t.n?`<div class="total"><small>Орієнтовно за прайсом${t.n<n?' (без позицій з індивідуальним прорахунком)':''}</small><b>${t.from?'від ':''}${money(t.s)} грн</b><small>Без доставки. Точну суму підтвердить менеджер.</small></div>`:'<div class="total"><small>Ціну й доставку порахуємо під вашу кількість.</small></div>')+formHtml();
 }
 const ICOPH={bigbag:'bb-skirt-spout',sack:'bag-55x105',box:'box-25',net:'net-red-45',tent:'tent-blue-cover',liner:'cat-liner',sleeve:'cat-sleeve',raw:'cat-raw',print:'print-logo',bag:'bag-55x105',color:'color-koyot'};
-function icoFor(c){const k=c.ico;const p=(c.ph&&PHOTO(c.ph))?c.ph:(k==='sack'&&c.hex&&c.hex!=='#ffffff'?(/^#2/.test(c.hex)?'color-black':'color-koyot'):ICOPH[k]);if(p&&PHOTO(p))return phImg(p,c.t);if(k&&ICONS[k])return ICONS[k](c.hex);return `<img src="${esc(c.img||'../bag.jpg')}" alt="">`}
+function icoFor(c){const k=c.ico;const p=(c.ph&&PHOTO(c.ph))?c.ph:(k==='sack'&&c.hex&&c.hex!=='#ffffff'?(/^#2/.test(c.hex)?'color-black':'color-koyot'):ICOPH[k]);if(p&&PHOTO(p))return phImg(p,c.t);if(k&&ICONS[k])return ICONS[k](c.hex);return `<img src="${esc(c.img||'bag.webp')}" alt="">`}
 function removeAt(i){
  const row=$(`#reqbody .it[data-i="${i}"]`);
  const go=()=>{cart.splice(i,1);save();renderReq();toast('Позицію видалено')};
@@ -617,7 +617,7 @@ $('#faqs').innerHTML=FAQ.map(([q,a],i)=>`<details data-r style="--d:${i}"><summa
 /* ---------- Розмітка для Google (schema.org): товари з цінами й питання. Будується з prices.js, тому завжди актуальна ---------- */
 (function seo(){try{
  const SITE='https://omegaplast-ua.github.io/',org={'@id':SITE+'#org'};
- const prod=(name,desc,img,price,sku)=>({'@type':'Product',name,description:desc,sku,image:SITE+''+img+'.jpg',brand:{'@type':'Brand',name:'Омега Пласт'},
+ const prod=(name,desc,img,price,sku)=>({'@type':'Product',name,description:desc,sku,image:SITE+''+img+'.webp',brand:{'@type':'Brand',name:'Омега Пласт'},
   offers:{'@type':'Offer',price:String(price),priceCurrency:'UAH',availability:'https://schema.org/InStock',seller:org,url:SITE+'#price'}});
  const items=[...BB.map((r,i)=>prod(`Біг-бег ${r.size} см, ${TOPS[r.top].n.toLowerCase()}, ${BOTS[r.bottom].n.toLowerCase()}`,`Біг-бег (МКР) 4 стропи ${r.loops==='full'?'до дна':'на 2/3'}, тканина ${r.fabric} г/м². Ціна з ПДВ за 1 шт.`,'bigbag',r.price,'bb-'+i)),
   ...(window.BAGS||[]).map((r,i)=>prod(`Мішок поліпропіленовий ${r[0]} см, ${r[1]} г`,'Мішок ПП білий від виробника. Ціна з ПДВ за 1 шт.','bags',r[2],'bag-'+i)),

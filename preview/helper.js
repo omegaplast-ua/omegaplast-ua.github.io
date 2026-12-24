@@ -190,7 +190,7 @@ var css='.hb-fab{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset
 '@media(max-width:900px){.hb-fab{bottom:calc(92px + env(safe-area-inset-bottom));left:12px}}'+
 '@media(max-width:600px){.hb-fab{padding:5px 14px 5px 5px;font-size:14px}.hb-fab span small{display:none}.hb-fab img{width:40px;height:40px}.hb{left:0;right:0;top:auto;bottom:0;width:100%;max-width:none;height:82vh;max-height:none;border-radius:22px 22px 0 0}}';
 var sty=document.createElement('style');sty.textContent=css;document.head.appendChild(sty);
-var AV='../avatar-s.png';
+var AV='avatar-s.webp';
 var fab=document.createElement('button');fab.className='hb-fab';fab.type='button';fab.setAttribute('aria-label','Помічник: допомогти з вибором');
 fab.innerHTML='<img src="'+AV+'" alt=""><i></i><span>Помічник</span>';
 var box=document.createElement('div');box.className='hb';box.setAttribute('role','dialog');box.setAttribute('aria-label','Помічник');
@@ -274,7 +274,7 @@ document.addEventListener('click',function(e){if(e.target.closest('[data-helper]
 
 /* 3D-модуль вантажиться тільки на вимогу */
 var l3=null;
-function load3d(cb){if(window.Bag3D)return cb();if(l3){l3.push(cb);return}l3=[cb];var s=document.createElement('script');s.src='bag3d.js';s.onload=function(){l3.forEach(function(f){f()})};document.body.appendChild(s)}
+function load3d(cb){if(window.Bag3D)return cb();if(l3){l3.push(cb);return}l3=[cb];var s=document.createElement('script');s.src='bag3d.js?v=20';s.onload=function(){l3.forEach(function(f){f()})};document.body.appendChild(s)}
 window.__load3d=load3d;
 window.OPHelper={open:openBox,close:closeBox};
 })();

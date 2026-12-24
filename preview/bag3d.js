@@ -188,8 +188,8 @@ box.innerHTML='<div class="b3d-box"><div class="b3d-h"><div><b>Біг-бег у 
 '<div class="b3d-v on" data-view="one"><div class="b3d-one"><figure><canvas></canvas></figure></div>'+
 '<div class="b3d-ctl"><div class="b3d-seg"><button data-st="empty">Порожній</button><button class="on" data-st="full">Заповнений</button></div>'+ROT+'<button class="btn b1" data-lift>▲ Підняти з палети</button></div>'+
 '<div class="b3d-ctl"><span>Тягніть пальцем або мишкою, щоб покрутити на 360°</span></div></div>'+
-'<div class="b3d-v" data-view="cmp"><div class="b3d-row"><figure data-l="2/3"><img class="b3d-ph" src="../upload-ca9d114efe0526f2.jpg" alt="Біг-бег зі стропами на 2/3: низ розпирає" loading="lazy"><figcaption><b>Стропи на 2/3</b><span class="bad">Низ під вагою розпирає, дно провисає</span></figcaption></figure>'+
-'<figure data-l="full"><img class="b3d-ph" src="../upload-5c972d5565bfac5f.jpg" alt="Біг-бег зі стропами до дна: рівна форма" loading="lazy"><figcaption><b>Стропи до дна</b><span class="good">Тримає рівну прямокутну форму</span></figcaption></figure></div>'+
+'<div class="b3d-v" data-view="cmp"><div class="b3d-row"><figure data-l="2/3"><img class="b3d-ph" src="straps-23.webp" alt="Біг-бег зі стропами на 2/3: низ розпирає" loading="lazy"><figcaption><b>Стропи на 2/3</b><span class="bad">Низ під вагою розпирає, дно провисає</span></figcaption></figure>'+
+'<figure data-l="full"><img class="b3d-ph" src="straps-full.webp" alt="Біг-бег зі стропами до дна: рівна форма" loading="lazy"><figcaption><b>Стропи до дна</b><span class="good">Тримає рівну прямокутну форму</span></figcaption></figure></div>'+
 
 '<p class="b3d-why"><b>Чому це важливо.</b> Коли стропи пришиті на 2/3 висоти, нижню третину бега під вагою нічого не тримає: тканину розпирає, і бег стає схожим на грушу. Стропи до дна розподіляють вагу по всій висоті, тому бег тримає форму й стоїть рівно.</p>'+
 '<div class="b3d-pick"><button class="btn b3d-alt" data-pick="2/3">Обрати стропи на 2/3</button><button class="btn b1" data-pick="full">Обрати стропи до дна</button></div></div></div>';

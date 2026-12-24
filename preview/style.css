@@ -1320,3 +1320,18 @@ footer a{color:inherit}
 
 @media(min-width:901px){.dside{display:grid;grid-auto-rows:1fr;gap:18px}.dcard .dlogo{display:none!important}.dcard{display:flex;flex-direction:column;justify-content:center}.geo{align-self:stretch}}
 .eumap .eu-ch{display:none}
+
+/* v20: ноутбук */
+.drawer:not(.show){box-shadow:none}
+.weave{display:none}
+.stsvg,.lcs{overflow:visible}
+html{scroll-padding-top:0}
+@media(min-width:901px){
+.sec{padding-top:clamp(56px,5vw,84px);padding-bottom:clamp(56px,5vw,84px);scroll-margin-top:78px}
+.hero{min-height:0;padding:112px 0 44px}
+.hero h1{font-size:clamp(32px,3.5vw,54px);margin-top:18px}
+.hero .cta{margin-top:22px}.stats{margin-top:28px}.stats b{font-size:clamp(20px,1.9vw,28px)}
+.heroart{height:min(620px,calc(100vh - 170px));min-height:430px;aspect-ratio:auto}
+.heroart .hph,.heroart .hph img{height:100%;width:100%;object-fit:cover}
+}
+@media(min-width:901px) and (max-height:820px){.qk-h{font-size:22px;margin:12px 0}.qk-tiles img{aspect-ratio:2.1;object-fit:contain;background:#dcefe4}.qk-tiles b{padding:9px 14px;font-size:17px}.dh{padding:12px 20px}.qk-row{padding:11px 16px}.qk-call{margin-top:12px}}
