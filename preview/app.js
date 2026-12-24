@@ -4,6 +4,9 @@
    Поки порожньо — головна кнопка форми відкриває Telegram з готовим текстом.
    Сервер має відповісти кодом 200 і {"ok":true}: лише тоді клієнт бачить «Заявку отримано». */
 const LEAD_URL=window.OP_LEAD_URL||'';
+/* Клієнтський бот. Сюди вставити особисте посилання менеджера з кабінету: «Чат-бот клиенты» → «Все ссылки и QR» */
+const BOT=window.OP_BOT=window.OP_BOT||'https://t.me/omegaplast_ua_bot';
+document.querySelectorAll('[data-bot]').forEach(a=>a.href=BOT);
 const PHONE='380688585073', TG='olexandr_omegaplast';
 const FORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSctTOsrM8fOvyd2sqje5DDsFXIOGozpOBGL3c4DFkSjajQtXA/formResponse',text:'entry.689810802',phone:'entry.1478066652'};
 const BB=window.BIGBAGS||[], $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -229,7 +232,7 @@ const SRC=(()=>{let s='';try{s=sessionStorage.getItem('op_src')||''}catch(_){}if
  const u=(new URLSearchParams(location.search).get('utm_source')||'').toLowerCase(),h=(()=>{try{return new URL(document.referrer).hostname}catch(_){return ''}})(),t=u||h;
  s=/google/.test(t)?'google':/olx/.test(t)?'olx':/facebook|fb|instagram|^ig$/.test(t)?'facebook':'site';
  try{sessionStorage.setItem('op_src',s)}catch(_){}return s})();
-let sending=false,failed=false,rid='';
+let sending=false,failed=false,rid='',botLink='';
 const phoneOk=p=>{const d=String(p).replace(/\D/g,'');return d.length>=10&&d.length<=15||d.length===9};
 function addItem(it,open,src){const same=cart.find(c=>c.t===it.t&&c.d===it.d&&c.unit===it.unit);if(same)same.qty=(+same.qty||0)+(+it.qty||0)||same.qty;else cart.push({...it,id:Date.now()+Math.random()});save();sent=false;rid='';renderReq();celebrate(src);if(open)setTimeout(openReq,calm?0:520);else toast('Додано в кошик','Відкрити кошик')}
 function bbItem(){const q=quote();return {ph:'bb-'+st.top+'-'+st.bottom,img:'bigbag.webp',ico:'bigbag',t:'Біг-бег',d:cfgText().replace(/^Біг-бег · /,'')+(st.prod?' · під: '+st.prod.toLowerCase():'')+(st.kg?' · вага: '+st.kg:'')+(q.ready?'':' · індивідуальний пошив'),unit:q.ready?q.price:null,from:q.ready,ind:!q.ready,qty:st.qty,u:'шт',vol:'bigbag'}}
@@ -249,7 +252,7 @@ const TGI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 function renderReq(){
  const n=cart.length;syncDock();document.querySelector('.dh h3').textContent=n?'Ваш кошик':'Замовлення';$('#cnt').textContent=n;$('#cnt2').textContent=n;$('#fab').classList.toggle('show',n>0&&!$('#req').classList.contains('show'));
  const b=$('#reqbody');
- if(sent){b.innerHTML=`<div class="done"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#1f8f4e" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><h3>Заявку отримано</h3><p class="lead">Дякуємо! Менеджер порахує ціну й зв’яжеться з вами за номером ${esc(form.phone)}.</p><button class="btn b1" data-close>Повернутися на сайт</button><p class="or">Телефон менеджера: <a href="tel:+${PHONE}">068 858 50 73</a></p></div>`;return}
+ if(sent){b.innerHTML=`<div class="done"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#1f8f4e" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><h3>Заявку отримано</h3><p class="lead">Дякуємо! Менеджер порахує ціну й зв’яжеться з вами за номером ${esc(form.phone)}.</p>${botLink?`<a class="btn b1" href="${botLink}" target="_blank" rel="noopener">Стежити за замовленням у Telegram</a><br>`:''}<button class="btn ${botLink?'b3':'b1'}" data-close>Повернутися на сайт</button><p class="or">Телефон менеджера: <a href="tel:+${PHONE}">068 858 50 73</a></p></div>`;return}
  if(!n){b.innerHTML=quickHtml();return}
  const t=totals();
  b.innerHTML=cart.map((c,i)=>`<div class="it" data-i="${i}"><div class="ic">${icoFor(c)}</div><div><b>${esc(c.t)}</b><span>${esc(c.d||'')}</span>
@@ -284,7 +287,7 @@ const qsText=()=>qs.p==='call'?'Прошу передзвонити, потрі�
 const qsQty=()=>qs.p==='call'||!qs.p?'':qs.qty?money(+qs.qty)+' шт':'кількість уточнимо';
 function quickHtml(){
  const bar=`<div class="qk-top"><span>Крок ${qs.s} з 3</span><i><b style="width:${qs.s*33.4}%"></b></i></div>`,back=`<button type="button" class="qk-back" data-qk="back">← Назад</button>`;
- if(qs.s===1)return bar+`<h4 class="qk-h">Що вам потрібно?</h4><div class="qk-tiles">${Object.entries(QP).map(([k,v])=>`<button type="button" data-qk="p:${k}">${phImg(v[1],'')}<b>${v[0]}</b></button>`).join('')}</div><button type="button" class="qk-row" data-qk="p:call"><b>Не знаю, передзвоніть мені</b><span>Менеджер підкаже телефоном</span></button><p class="qk-call">Зручніше голосом? <a href="tel:+${PHONE}">068 858 50 73</a></p>`;
+ if(qs.s===1)return bar+`<h4 class="qk-h">Що вам потрібно?</h4><div class="qk-tiles">${Object.entries(QP).map(([k,v])=>`<button type="button" data-qk="p:${k}">${phImg(v[1],'')}<b>${v[0]}</b></button>`).join('')}</div><button type="button" class="qk-row" data-qk="p:call"><b>Не знаю, передзвоніть мені</b><span>Менеджер підкаже телефоном</span></button><a class="qk-row qk-bot" href="${BOT}" target="_blank" rel="noopener"><b>Замовити в Telegram-боті</b><span>Ціна й статус замовлення в одному чаті</span></a><p class="qk-call">Зручніше голосом? <a href="tel:+${PHONE}">068 858 50 73</a></p>`;
  if(qs.s===2){const v=QP[qs.p];return bar+`<h4 class="qk-h">Скільки штук?</h4><div class="qk-qty">${v[3].map(n=>`<button type="button" class="${+qs.qty===n?'on':''}" data-qk="q:${n}">${money(n).replace(',00','')}</button>`).join('')}</div>
   <label class="qk-l" for="qkn">Або впишіть своє число</label><div class="qk-own"><input id="qkn" type="text" inputmode="numeric" maxlength="7" value="${esc(qs.qty)}" placeholder="Напр.: 300"><button type="button" class="btn b1" data-qk="own">Далі</button></div>
   <button type="button" class="qk-row" data-qk="q:"><b>Ще не знаю</b><span>Уточните з менеджером</span></button>${back}`}
@@ -323,7 +326,7 @@ function submit(){
   source:SRC,request_id:rid,website:$('#fsite').value};
  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);
  fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ac.signal})
-  .then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{if(!j||j.ok!==true)throw 0;sent=true})
+  .then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{if(!j||j.ok!==true)throw 0;botLink=/^https:\/\/t\.me\/omegaplast_ua_bot\?start=[\w-]+$/.test(j.bot_link||'')?j.bot_link:'';sent=true})
   .catch(()=>{failed=true}).finally(()=>{clearTimeout(tm);sending=false;renderReq()});
 }
 function copyText(t,done){const ok=()=>toast(done);const fb=()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');ok()}catch(_){}x.remove()};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(_){fb()}}

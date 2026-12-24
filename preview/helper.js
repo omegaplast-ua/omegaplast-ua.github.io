@@ -42,7 +42,8 @@ var FLOWS={
  price:function(){say('Ціни з ПДВ. Який товар?');btns([['Біг-беги','tab:bigbag'],['Мішки ПП','tab:sacks'],['Сітка','tab:net'],['Тенти','tab:tent']]);go('price')},
  delivery:function(){say('По всій Україні — Новою поштою або нашим транспортом, також самовивіз зі складів у Кам’янському. Возимо й у країни ЄС. Вартість порахуємо під ваше місто. Яке місто?');go('delivery');wait='city';btns([['Підібрати й замовити','w1'],['Головне меню','start']])},
  contact:function(){say('Менеджер Олександр на зв’язку Пн–Пт 9–17.');
-  linkbtns([['Telegram','https://t.me/olexandr_omegaplast'],['Viber','viber://chat?number=%2B380688585073'],['Подзвонити','tel:+380688585073']]);btns([['Залиште номер — передзвонимо','lead']])},
+  linkbtns([['Telegram-бот',window.OP_BOT],['Telegram менеджера','https://t.me/olexandr_omegaplast'],['Viber','viber://chat?number=%2B380688585073'],['Подзвонити','tel:+380688585073']]);btns([['Залиште номер — передзвонимо','lead']])},
+ bot:function(){say('У нашому Telegram-боті можна залишити заявку, отримати ціну й бачити статус замовлення.');linkbtns([['Відкрити Telegram-бот',window.OP_BOT]]);btns([['Замовити тут','w1'],['Головне меню','start']])},
  big:function(){say('Від 500 біг-бегів, 4 000 мішків або 5 000 сіток — індивідуальний прорахунок. Залиште номер.');go('bigorder');btns([['Залишити номер','lead']])},
  logo:function(){say('Маємо можливість флексодруку: нанесемо ваш логотип. Кліше й нанесення — індивідуальний прорахунок.');btns([['Залишити номер','lead'],['Біг-бег з логотипом','bblogo']])},
  bblogo:function(){var c=$('#logo');if(c&&!c.checked)c.click();go('config');say('Логотип увімкнено. Впишіть назву — побачите на бегу.');btns([['Залишити номер','lead']])},
@@ -162,6 +163,7 @@ function think(t){
  if(C.p&&(o.size||o.col||(o.kg&&C.p==='net'))){var r=match(o);
   if(r){C.k=r.k;C.i=r.i}
   else if(o.size){C.i=-1;say(T('Розміру '+o.size+' у прайсі немає. Менеджер уточнить у виробництва, чи зможемо пошити.','Size '+o.size+' is not in the price list. The manager will check with production.'));offer();return true}}
+ if(/статус|(^|\s)бот(?=\s|а|і|у|е)|де моє замов|где мой заказ|повторити замов|повторить заказ|order status|telegram bot/.test(o.s)){FLOWS.bot();return true}
  for(var i=0;i<FACT.length;i++)if(FACT[i][0].test(o.s)){say(FACT[i][1]());if(C.p)offer();else btns([[T('Підібрати товар','Choose a product'),'w1'],[T('Замовити','Order'),'corder']]);return true}
  if(/передзвон|перезвон|наберіть|наберите|call me/.test(o.s)){if(!C.p)window.__opAPI.quick('call','','1');order();return true}
  if(/замов|заказ|купи|оформ|беру|order|buy/.test(o.s)&&!/^\s*як |^\s*как |how/.test(o.s)&&(C.p||o.phone)){order();return true}
@@ -274,7 +276,7 @@ document.addEventListener('click',function(e){if(e.target.closest('[data-helper]
 
 /* 3D-модуль вантажиться тільки на вимогу */
 var l3=null;
-function load3d(cb){if(window.Bag3D)return cb();if(l3){l3.push(cb);return}l3=[cb];var s=document.createElement('script');s.src='bag3d.js?v=20';s.onload=function(){l3.forEach(function(f){f()})};document.body.appendChild(s)}
+function load3d(cb){if(window.Bag3D)return cb();if(l3){l3.push(cb);return}l3=[cb];var s=document.createElement('script');s.src='bag3d.js?v=21';s.onload=function(){l3.forEach(function(f){f()})};document.body.appendChild(s)}
 window.__load3d=load3d;
 window.OPHelper={open:openBox,close:closeBox};
 })();
