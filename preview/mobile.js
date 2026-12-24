@@ -13,7 +13,7 @@
       a.classList.toggle('on',on);
     });
   }
-  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean).sort(function(a,b){return a.compareDocumentPosition(b)&4?-1:1});
   function pick(){
     var y=window.innerHeight*0.35,cur='';
     secs.forEach(function(s){if(s.getBoundingClientRect().top<=y)cur=s.id});

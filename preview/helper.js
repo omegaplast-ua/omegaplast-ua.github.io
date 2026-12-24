@@ -132,7 +132,7 @@ var FACT=[
  [/термін|срок|коли буде|когда буд|швидко|быстро|скільки чекат|how long|lead time|when /,function(){return T('Термін менеджер назве, коли уточнить наявність і ваш обсяг.','The manager will confirm timing after checking stock and your volume.')}],
  [/оплат|рахунок|счет|счёт|передоплат|предоплат|безготів|безнал|pay|invoice/,function(){return T('Працюємо з ПДВ. Умови оплати узгоджуємо під ваше замовлення.','We work with VAT. Payment terms are agreed for your order.')}],
  [/пдв|ндс|vat/,function(){return T('Так, усі ціни на сайті з ПДВ.','Yes, all prices on the site include VAT.')}],
- [/сертиф|паспорт як|паспорт кач|документ|деклара|iso|certif/,function(){return T('На біг-беги надаємо паспорт якості. Про інші документи запитайте менеджера.','We provide a quality passport for big bags. Please ask the manager about other documents.')}],
+ [/сертиф|паспорт як|паспорт кач|документ|деклара|експорт|экспорт|за кордон|за границ|iso|certif|export|document/,function(){return T('На біг-беги надаємо паспорт якості. Для експорту напишіть країну й товар: менеджер перевірить, які документи потрібні та що є.','We provide a quality passport for big bags. For export, tell us the country and the goods: the manager will check which documents are needed and available.')}],
  [/знижк|скидк|дешевш|дешевл|торг|discount|cheaper/,function(){return T('Від 500 біг-бегів, 4 000 мішків або 5 000 сіток ціну рахуємо індивідуально.','From 500 big bags, 4,000 sacks or 5,000 nets we quote individually.')}],
  [/зраз|образ[еец]|sample/,function(){return T('Про зразок домовтеся з менеджером: він підкаже, що є.','Please ask the manager about a sample.')}],
  [/витрим|выдерж|вантажопід|грузопод|навантаж|нагруз|capacity|strength/,function(){return T('Напишіть менеджеру, що і скільки кілограмів засипаєте: він підбере варіант і підтвердить навантаження.','Tell the manager what you pack and the weight: he will match an option and confirm the load.')}],
@@ -276,7 +276,7 @@ document.addEventListener('click',function(e){if(e.target.closest('[data-helper]
 
 /* 3D-модуль вантажиться тільки на вимогу */
 var l3=null;
-function load3d(cb){if(window.Bag3D)return cb();if(l3){l3.push(cb);return}l3=[cb];var s=document.createElement('script');s.src='bag3d.js?v=22';s.onload=function(){l3.forEach(function(f){f()})};document.body.appendChild(s)}
+function load3d(cb){if(window.Bag3D)return cb();if(l3){l3.push(cb);return}l3=[cb];var s=document.createElement('script');s.src='bag3d.js?v=23';s.onload=function(){l3.forEach(function(f){f()})};document.body.appendChild(s)}
 window.__load3d=load3d;
 window.OPHelper={open:openBox,close:closeBox};
 })();

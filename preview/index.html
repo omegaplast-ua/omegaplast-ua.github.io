@@ -22,8 +22,8 @@
 <link rel="icon" href="brand.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=22">
-<link rel="stylesheet" href="mobile.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="mobile.css?v=23">
 <style id="eucss">.eumap{margin:28px 0 0;padding:22px;border-radius:24px;background:linear-gradient(160deg,#f3faf6,#fff);box-shadow:0 18px 40px -24px rgba(15,42,92,.35);border:1px solid #e3efe8}.eu-hd{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.eu-hd b{font-size:22px;color:#0f2a5c}.eu-hd span{color:#3d4a5c;font-size:15px;line-height:1.45}.eu-st{position:relative;aspect-ratio:800/520;border-radius:16px;overflow:hidden;background:#f6fbf8}.eu-bg,.euov{position:absolute;inset:0;width:100%;height:100%}.euov .eb{fill:none;stroke:#1f8f4e;stroke-opacity:.18;stroke-width:2;stroke-dasharray:4 6}.euov .er{fill:none;stroke:#1f8f4e;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:eudraw 7s var(--d) infinite}@keyframes eudraw{0%{stroke-dashoffset:1;opacity:1}30%{stroke-dashoffset:0}85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}.euov .ec{fill:#fff;stroke:#1f8f4e;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:eupop 7s var(--d) infinite}@keyframes eupop{0%,25%{transform:scale(0)}33%{transform:scale(1.35)}40%,100%{transform:scale(1)}}.euov .et{fill:#ffb020;stroke:#fff;stroke-width:1.5}.euov .es{fill:#0f2a5c;stroke:#fff;stroke-width:3}.euov .es2{fill:#1f8f4e;opacity:.25;transform-box:fill-box;transform-origin:center;animation:eupulse 2s infinite}@keyframes eupulse{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.2);opacity:0}}.euov .el{font:600 15px/1 Manrope,system-ui,sans-serif;fill:#0f2a5c;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.euov .es3{font-weight:800;font-size:16px}.euov .eua{font-size:20px;font-weight:800;fill:#14663a;letter-spacing:2px}.euov .eun{fill:#7a8794;font-size:12px}.eu-ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.eu-ch span{padding:7px 12px;border-radius:999px;background:#fff;border:1px solid #cfe8da;color:#0f2a5c;font-size:14px;font-weight:600}.eu-ch .more{background:#1f8f4e;color:#fff;border-color:#1f8f4e}@media(max-width:640px){.eumap{padding:14px;margin-top:18px;border-radius:18px}.eu-hd b{font-size:19px}.eu-hd span{font-size:14px}.euov .el{font-size:20px}.euov .eun{display:none}.euov .eua{font-size:24px}.euov .es3{display:block;font-size:22px}.eu-ch span{font-size:13px;padding:6px 10px}}@media(prefers-reduced-motion:reduce){.euov .er{animation:none;stroke-dashoffset:0}.euov .ec,.euov .es2{animation:none}.euov .et{display:none}}.oph.pf .pho{transform:none;object-position:50% 40%;object-fit:contain}</style></head>
 <body>
 <div id="prog"></div>
@@ -32,7 +32,7 @@
  <div class="wrap">
   <a class="brand" href="#home"><img src="brand.png" alt="Омега Пласт"><span>Омега Пласт<small>пакування майбутнього</small></span></a>
   <nav class="nav" id="nav">
-   <a href="#catalog">Товари</a><a href="#config">Конфігуратор</a><a href="#price">Прайс</a><a href="#delivery">Доставка</a><a href="#bot">Бот</a><a href="#contact">Контакти</a><a href="#" class="hbnav" data-helper>Помічник</a>
+   <a href="#catalog">Товари</a><a href="#config">Конфігуратор</a><a href="#price">Прайс</a><a href="#delivery">Доставка</a><a href="#docs">Документи</a><a href="#bot">Бот</a><a href="#contact">Контакти</a><a href="#" class="hbnav" data-helper>Помічник</a>
   </nav>
   <div class="lang" id="lang" role="group" aria-label="Мова сайту"><button type="button" data-lang="uk" class="on" aria-pressed="true">UA</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   <a class="tel" href="tel:+380688585073"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span>068 858 50 73</span></a>
@@ -40,7 +40,7 @@
   <button class="reqbtn" data-open="req" aria-label="Кошик"><span>Кошик</span><b id="cnt">0</b></button>
   <button class="menu" id="menu" aria-label="Меню"><i></i></button>
  </div>
- <nav class="qnav" id="qnav" aria-label="Розділи"><a href="#config">Зібрати біг-бег</a><a href="#catalog">Товари</a><a href="#price">Прайс</a><a href="#delivery">Доставка</a><a href="#bot">Бот</a><a href="#contact">Контакти</a><a href="#" class="hbnav" data-helper>Помічник</a></nav>
+ <nav class="qnav" id="qnav" aria-label="Розділи"><a href="#config">Зібрати біг-бег</a><a href="#catalog">Товари</a><a href="#price">Прайс</a><a href="#delivery">Доставка</a><a href="#docs">Документи</a><a href="#bot">Бот</a><a href="#contact">Контакти</a><a href="#" class="hbnav" data-helper>Помічник</a></nav>
 </header>
 
 <section class="hero" id="home">
@@ -192,6 +192,27 @@
  </div>
 </section>
 
+<section class="dc" id="docs" aria-labelledby="dc-h">
+ <div class="wrap dc-in">
+  <div class="dc-art" aria-hidden="true">
+   <div class="dc-pp p2"><i></i><i></i><i></i></div>
+   <div class="dc-pp p1"><img src="brand.png" alt="" width="44" height="44"><b>Паспорт якості</b><small>Біг-бег</small><i></i><i></i><i></i><i></i><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><path pathLength="1" d="M14 25l7 7 14-15"/></svg></div>
+   <img class="dc-bag" src="bigbag.webp" alt="" loading="lazy">
+  </div>
+  <div class="dc-tx">
+   <h2 id="dc-h">Документи для роботи й експорту</h2>
+   <p>Відправляєте товар за кордон? Назвіть країну та що пакуєте. Менеджер перевірить, які документи потрібні, і скаже, що є на ваш товар.</p>
+   <ul>
+    <li class="ok"><b>Паспорт якості</b><span>Надаємо на біг-беги</span></li>
+    <li class="ok"><b>Документи з ПДВ</b><span>Рахунок і накладна на кожне замовлення</span></li>
+    <li><b>Декларація відповідності ЄС</b><span>Для пакування в ЄС за Регламентом 2025/40. Уточнюємо під ваш товар</span></li>
+    <li><b>Сертифікати та протоколи</b><span>Перелік залежить від країни й товару. Уточнюємо до замовлення</span></li>
+   </ul>
+   <a class="btn b1" target="_blank" rel="noopener" href="https://t.me/olexandr_omegaplast?text=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%BD%D1%8F%21%20%D0%9F%D0%BE%D1%82%D1%80%D1%96%D0%B1%D0%BD%D1%96%20%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%B5%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%D1%83.%20%D0%9A%D1%80%D0%B0%D1%97%D0%BD%D0%B0%20%D1%96%20%D1%82%D0%BE%D0%B2%D0%B0%D1%80%3A%20">Запитати про документи</a>
+  </div>
+ </div>
+</section>
+
 <section class="sec big" id="bigorder">
  <div class="wrap"><div class="bigin" data-r>
   <div><h2>Велике замовлення</h2><p class="lead">Ціну рахуємо індивідуально, під ваш обсяг і доставку.</p></div>
@@ -244,7 +265,6 @@
  </div>
 </section>
 
-<section class="docs" id="docs"><div class="wrap"><div class="docs-in" data-r><h2>Документи</h2><p>На біг-беги надаємо паспорт якості. Працюємо з ПДВ.</p></div></div></section>
 <section class="sec" id="faq">
  <div class="wrap">
   <h2 data-r>Часті питання</h2>
@@ -300,14 +320,14 @@
 </aside>
 <div id="toast"></div>
 
-<script src="prices.js?v=22"></script>
-<script src="qr.js?v=22"></script>
-<script src="art.js?v=22"></script>
-<script src="photos.js?v=22"></script>
-<script src="map.js?v=22"></script>
-<script src="app.js?v=22"></script>
-<script src="mobile.js?v=22"></script>
-<script src="helper.js?v=22"></script>
-<script src="i18n.js?v=22"></script>
+<script src="prices.js?v=23"></script>
+<script src="qr.js?v=23"></script>
+<script src="art.js?v=23"></script>
+<script src="photos.js?v=23"></script>
+<script src="map.js?v=23"></script>
+<script src="app.js?v=23"></script>
+<script src="mobile.js?v=23"></script>
+<script src="helper.js?v=23"></script>
+<script src="i18n.js?v=23"></script>
 </body>
 </html>
